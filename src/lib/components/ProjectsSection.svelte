@@ -11,7 +11,7 @@
 	const list = $derived(Object.values(projects));
 </script>
 
-<section class="mx-auto max-w-4xl">
+<section class="w-full">
 	<div class="mb-2 border-b border-[var(--rule-strong)] pb-3">
 		<h2 class="ka-text font-display text-3xl font-semibold tracking-tight @sm:text-4xl">
 			{ui.projects}

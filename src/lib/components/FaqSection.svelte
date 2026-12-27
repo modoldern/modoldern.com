@@ -15,7 +15,7 @@
 	}
 </script>
 
-<section class="mx-auto max-w-4xl">
+<section class="w-full">
 	<div class="mb-2 border-b border-[var(--rule-strong)] pb-3">
 		<h2 class="ka-text font-display text-3xl font-semibold tracking-tight @sm:text-4xl">
 			{ui.faq}
@@ -46,7 +46,7 @@
 
 				{#if openIndex === index}
 					<div class="pb-5 pl-6 @sm:pl-7">
-						<p class="ka-text font-body max-w-2xl text-base leading-relaxed text-[var(--ink)] @sm:text-lg">
+						<p class="ka-text font-body text-base leading-relaxed text-[var(--ink)] @sm:text-lg">
 							{@html item.cavab}
 						</p>
 					</div>

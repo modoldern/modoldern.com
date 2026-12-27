@@ -12,7 +12,7 @@
 	const details = $derived(entries.slice(1));
 </script>
 
-<article class="mx-auto max-w-4xl">
+<article class="w-full">
 	{#if leadPair}
 		<div class="border-b border-[var(--rule-strong)] pb-4">
 			<h2 class="ka-text font-display text-3xl leading-[1.12] font-semibold tracking-tight @sm:text-5xl">

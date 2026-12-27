@@ -52,7 +52,7 @@
 
 		<SectionNav ui={bundle.ui} active={section} onSelect={onSectionChange} />
 
-		<main class="flex-1 px-4 py-7 sm:px-8 sm:py-9">
+		<main class="flex-1 px-4 py-7 @sm:px-8 @sm:py-9">
 			{#if section === 'cv'}
 				<CvSection cv={bundle.cv} />
 			{:else if section === 'projects'}
@@ -62,10 +62,10 @@
 			{:else if section === 'faq'}
 				<FaqSection faq={bundle.faq} ui={bundle.ui} />
 			{:else}
-				<BlogSection lang={bundle.lang} ui={bundle.ui} />
+				<BlogSection posts={bundle.blog} lang={bundle.lang} ui={bundle.ui} />
 			{/if}
 		</main>
 
-		<FooterColophon ui={bundle.ui} {interactive} {onMinimize} />
+		<FooterColophon />
 	</div>
 </div>

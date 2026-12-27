@@ -16,29 +16,9 @@ export interface UiLabels {
 	fold: string;
 	light: string;
 	dark: string;
-	cover: string;
-	newPost: string;
-	edit: string;
-	delete: string;
-	confirmDelete: string;
-	save: string;
-	publish: string;
-	cancel: string;
 	back: string;
 	readMore: string;
-	date: string;
-	title: string;
-	body: string;
-	image: string;
-	imageUrlPlaceholder: string;
-	uploadImage: string;
-	removeImage: string;
 	emptyBlog: string;
-	exportJson: string;
-	titlePlaceholder: string;
-	bodyPlaceholder: string;
-	imageError: string;
-	validationError: string;
 }
 
 export type CvData = Record<string, string>;
@@ -81,4 +61,5 @@ export interface SiteBundle {
 	projects: ProjectsData;
 	contact: ContactData;
 	faq: FaqItem[];
+	blog: BlogPost[];
 }

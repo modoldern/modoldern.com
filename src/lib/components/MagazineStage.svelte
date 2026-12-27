@@ -1,15 +1,15 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { LangCode } from '../types';
+	import type { UiLabels } from '../types';
 
 	interface Props {
 		expanded: boolean;
-		lang: LangCode;
+		ui: UiLabels;
 		onExpand: () => void;
 		children: Snippet;
 	}
 
-	let { expanded, lang, onExpand, children }: Props = $props();
+	let { expanded, ui, onExpand, children }: Props = $props();
 
 	let stageWidth = $state(1280);
 	let stageHeight = $state(720);
@@ -31,14 +31,6 @@
 		isMobile
 			? stageHeight * 0.5 - (stageHeight * (handHeightPct / 100) + cardW * 0.28)
 			: -stageHeight * 0.045
-	);
-
-	const hintText = $derived(
-		lang === 'az'
-			? 'OXUMAQ ÜÇÜN QƏZETƏ KLİKLƏ'
-			: lang === 'ka'
-				? 'CLICK TO READ EDITION'
-				: 'CLICK THE PAPER TO READ'
 	);
 
 	const transformStyle = $derived(
@@ -64,7 +56,7 @@
 	<div
 		class="fixed top-1/2 left-1/2 z-20 origin-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {expanded
 			? 'h-screen w-screen overflow-y-auto border-0 shadow-none'
-			: 'overflow-hidden border-[14px] border-[#f4f2ec] bg-[#f4f2ec] shadow-[0_32px_70px_rgba(0,0,0,0.78),0_2px_0_#d7d3c8,0_4px_0_#b9b5a9,0_6px_0_#f4f2ec]'}"
+			: 'overflow-hidden border-[14px] border-[#f7f5ef] bg-[#f7f5ef] shadow-[0_32px_70px_rgba(0,0,0,0.78),0_2px_0_#d7d3c8,0_4px_0_#b9b5a9,0_6px_0_#f7f5ef]'}"
 		style={expanded
 			? 'transform: translate(-50%, -50%) rotate(0deg) scale(1);'
 			: `width: ${baseW}px; height: ${baseH}px; transform: ${transformStyle};`}
@@ -83,7 +75,7 @@
 			<button
 				type="button"
 				onclick={onExpand}
-				aria-label="Open Modoldern newspaper"
+				aria-label={ui.readHint}
 				class="absolute inset-0 z-10 cursor-pointer border-0 bg-transparent transition-colors hover:bg-white/[0.04] focus:outline-none"
 			></button>
 		{/if}
@@ -101,16 +93,15 @@
 
 	{#if !expanded}
 		<div class="pointer-events-none fixed top-6 left-1/2 z-40 -translate-x-1/2 text-center">
-			<span class="font-mono-ui whitespace-nowrap text-[10px] tracking-[0.22em] text-[#e6e2d6]/75 sm:text-xs">
-				{hintText}
+			<span class="font-ui whitespace-nowrap text-[11px] font-medium tracking-[0.2em] text-[#e6e2d6]/80 uppercase sm:text-xs">
+				{ui.readHint}
 			</span>
 		</div>
 
 		<button
 			type="button"
 			onclick={onExpand}
-			aria-label="Expand full screen"
-			title="Read full screen"
+			aria-label={ui.readHint}
 			class="fixed right-5 bottom-5 z-40 flex h-11 w-11 cursor-pointer items-center justify-center border border-[#7ba58e]/60 bg-[#1a1815]/85 text-[#e8ebe6] backdrop-blur-sm transition-colors hover:border-[#89b99e] hover:bg-[#2c5c45] hover:text-white"
 		>
 			<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">

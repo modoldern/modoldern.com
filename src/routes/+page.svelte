@@ -81,7 +81,7 @@
 </script>
 
 {#if bundle}
-	<MagazineStage {expanded} {lang} onExpand={handleExpand}>
+	<MagazineStage {expanded} ui={bundle.ui} onExpand={handleExpand}>
 		<NewspaperShell
 			{bundle}
 			{section}
@@ -97,12 +97,12 @@
 {:else if errorText}
 	<div class="flex h-screen w-screen items-center justify-center bg-[#12100d] p-6 text-center text-[#eceae2]">
 		<div class="max-w-md border border-[#444] p-6">
-			<p class="font-mono-ui text-xs tracking-[0.2em] uppercase">Load Error</p>
-			<p class="mt-2 text-sm text-[#a6a49a]">{errorText}</p>
+			<p class="font-ui text-xs tracking-[0.2em] uppercase">Load Error</p>
+			<p class="font-body mt-2 text-sm text-[#a6a49a]">{errorText}</p>
 		</div>
 	</div>
 {:else}
 	<div class="flex h-screen w-screen items-center justify-center bg-[#12100d] text-[#eceae2]">
-		<span class="font-mono-ui text-xs tracking-[0.28em] uppercase">MODOLDERN...</span>
+		<span class="font-ui text-xs tracking-[0.28em] uppercase">MODOLDERN</span>
 	</div>
 {/if}

@@ -1,7 +1,7 @@
 import type { LangCode, SectionId, ThemeMode } from './types';
 
 const VALID_LANGS: LangCode[] = ['az', 'en', 'ka'];
-const VALID_SECTIONS: SectionId[] = ['cv', 'projects', 'contact', 'faq', 'games'];
+const VALID_SECTIONS: SectionId[] = ['cv', 'projects', 'contact', 'faq', 'blog'];
 
 function readStorage(key: string): string | null {
 	try {

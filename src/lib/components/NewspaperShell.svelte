@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { SectionId, SiteBundle, ThemeMode } from '../types';
+	import BlogSection from './BlogSection.svelte';
 	import ContactSection from './ContactSection.svelte';
 	import CvSection from './CvSection.svelte';
 	import FaqSection from './FaqSection.svelte';
@@ -7,7 +8,6 @@
 	import Masthead from './Masthead.svelte';
 	import ProjectsSection from './ProjectsSection.svelte';
 	import SectionNav from './SectionNav.svelte';
-	import SnakeSection from './SnakeSection.svelte';
 
 	interface Props {
 		bundle: SiteBundle;
@@ -38,7 +38,7 @@
 	data-theme={theme}
 	class="news-paper @container flex min-h-full w-full flex-col {bundle.lang === 'ka' ? 'lang-ka' : ''}"
 >
-	<div class="mx-auto flex min-h-full w-full max-w-[1180px] flex-col">
+	<div class="mx-auto flex min-h-full w-full max-w-[1120px] flex-col">
 		<Masthead
 			ui={bundle.ui}
 			lang={bundle.lang}
@@ -52,15 +52,9 @@
 
 		<SectionNav ui={bundle.ui} active={section} onSelect={onSectionChange} />
 
-		<main class="flex-1 px-4 py-6 sm:px-8 sm:py-8">
+		<main class="flex-1 px-4 py-7 sm:px-8 sm:py-9">
 			{#if section === 'cv'}
-				<CvSection
-					cv={bundle.cv}
-					projects={bundle.projects}
-					contact={bundle.contact}
-					ui={bundle.ui}
-					onNavigate={onSectionChange}
-				/>
+				<CvSection cv={bundle.cv} />
 			{:else if section === 'projects'}
 				<ProjectsSection projects={bundle.projects} ui={bundle.ui} />
 			{:else if section === 'contact'}
@@ -68,10 +62,10 @@
 			{:else if section === 'faq'}
 				<FaqSection faq={bundle.faq} ui={bundle.ui} />
 			{:else}
-				<SnakeSection ui={bundle.ui} {theme} />
+				<BlogSection lang={bundle.lang} ui={bundle.ui} />
 			{/if}
 		</main>
 
-		<FooterColophon {interactive} {onMinimize} />
+		<FooterColophon ui={bundle.ui} {interactive} {onMinimize} />
 	</div>
 </div>

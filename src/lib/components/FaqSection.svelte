@@ -15,48 +15,38 @@
 	}
 </script>
 
-<section>
-	<div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b-2 border-[var(--rule-strong)] pb-3">
-		<div>
-			<div class="font-mono-ui text-[10px] tracking-[0.2em] text-[var(--accent)] uppercase">
-				Readers&apos; Desk &bull; Q&amp;A
-			</div>
-			<h2 class="ka-text font-display mt-1 text-3xl font-black tracking-tight sm:text-4xl">
-				{ui.faq}
-			</h2>
-		</div>
-		<span class="font-mono-ui text-xs text-[var(--ink-muted)] uppercase">
-			{faq.length} Questions
-		</span>
+<section class="mx-auto max-w-4xl">
+	<div class="mb-2 border-b border-[var(--rule-strong)] pb-3">
+		<h2 class="ka-text font-display text-3xl font-semibold tracking-tight @sm:text-4xl">
+			{ui.faq}
+		</h2>
 	</div>
 
-	<div class="divide-y divide-[var(--rule-strong)] border-y border-[var(--rule-strong)]">
+	<div class="divide-y divide-[var(--rule)] border-b border-[var(--rule-strong)]">
 		{#each faq as item, index}
 			<div>
 				<button
 					type="button"
 					onclick={() => toggle(index)}
 					aria-expanded={openIndex === index}
-					class="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left transition-colors hover:bg-[var(--paper-alt)]"
+					class="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left transition-colors hover:text-[var(--accent)]"
 				>
-					<span class="flex items-baseline gap-3 px-2">
-						<span class="font-mono-ui text-xs font-semibold text-[var(--accent)]">
-							Q{index + 1}.
+					<span class="flex items-baseline gap-3">
+						<span class="font-ui text-xs font-semibold text-[var(--ink-muted)]">
+							{index + 1}.
 						</span>
-						<span class="ka-text font-display text-lg font-bold sm:text-xl">
+						<span class="ka-text font-display text-xl font-semibold @sm:text-2xl">
 							{@html item.sual}
 						</span>
 					</span>
-					<span
-						class="font-mono-ui mr-2 inline-flex h-7 w-7 shrink-0 items-center justify-center border border-[var(--accent)] bg-[var(--accent-soft)] text-sm font-semibold text-[var(--accent)]"
-					>
+					<span class="font-ui shrink-0 text-xl font-light text-[var(--accent)]">
 						{openIndex === index ? '−' : '+'}
 					</span>
 				</button>
 
 				{#if openIndex === index}
-					<div class="border-t border-[var(--rule)] bg-[var(--paper-alt)] px-4 py-4 sm:px-10">
-						<p class="ka-text text-base leading-relaxed sm:text-lg">
+					<div class="pb-5 pl-6 @sm:pl-7">
+						<p class="ka-text font-body max-w-2xl text-base leading-relaxed text-[var(--ink)] @sm:text-lg">
 							{@html item.cavab}
 						</p>
 					</div>

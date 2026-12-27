@@ -13,19 +13,20 @@
 }
 
 :root {
-	--paper: #f4f2ec;
-	--paper-alt: #eae7de;
-	--ink: #121210;
-	--ink-muted: #4c4b45;
-	--rule: #c8c4b8;
-	--rule-strong: #121210;
+	--paper: #f7f5ef;
+	--paper-alt: #eeebe2;
+	--ink: #121212;
+	--ink-muted: #5a5852;
+	--rule: #c8c5bc;
+	--rule-strong: #121212;
 	--accent: #2c5c45;
 	--accent-ink: #f4f7f5;
-	--accent-soft: #dde8e1;
+	--accent-soft: #e2ebe5;
 	--accent-border: #8eb09e;
-	--font-display: "Playfair Display", Georgia, serif;
-	--font-body: "Source Serif 4", Georgia, serif;
-	--font-mono: "IBM Plex Mono", ui-monospace, monospace;
+	--danger: #9e2a2b;
+	--font-display: "Newsreader", Georgia, "Times New Roman", Times, serif;
+	--font-body: "Source Serif 4", Georgia, "Times New Roman", Times, serif;
+	--font-ui: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
 }
 
 [data-theme="dark"] {
@@ -39,6 +40,7 @@
 	--accent-ink: #0f1612;
 	--accent-soft: #1d2c24;
 	--accent-border: #3f6a54;
+	--danger: #e06c6e;
 }
 
 html,
@@ -55,28 +57,30 @@ body {
 .news-paper {
 	background-color: var(--paper);
 	background-image:
-		radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
-		linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.03));
+		radial-gradient(rgba(0, 0, 0, 0.028) 1px, transparent 0),
+		linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.025));
 	background-size: 3px 3px, 100% 100%;
 	color: var(--ink);
 }
 
 [data-theme="dark"] .news-paper {
 	background-image:
-		radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0),
+		radial-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 0),
 		linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.16));
 }
 
 .font-display {
 	font-family: var(--font-display);
+	font-optical-sizing: auto;
 }
 
 .font-body {
 	font-family: var(--font-body);
+	font-optical-sizing: auto;
 }
 
-.font-mono-ui {
-	font-family: var(--font-mono);
+.font-ui {
+	font-family: var(--font-ui);
 }
 
 .lang-ka .ka-text {
@@ -92,19 +96,19 @@ body {
 }
 
 .print-photo {
-	filter: grayscale(100%) contrast(1.18);
+	filter: grayscale(100%) contrast(1.16);
 }
 
 [data-theme="dark"] .print-photo {
-	filter: grayscale(100%) contrast(1.12) brightness(0.92);
+	filter: grayscale(100%) contrast(1.1) brightness(0.92);
 }
 
 .drop-cap::first-letter {
 	font-family: var(--font-display);
-	font-weight: 900;
-	font-size: 3.1em;
+	font-weight: 700;
+	font-size: 3.4em;
 	float: left;
-	line-height: 0.82;
+	line-height: 0.8;
 	padding-right: 0.12em;
-	padding-top: 0.05em;
+	padding-top: 0.06em;
 }

@@ -17,38 +17,28 @@
 	}
 </script>
 
-<section>
-	<div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b-2 border-[var(--rule-strong)] pb-3">
-		<div>
-			<div class="font-mono-ui text-[10px] tracking-[0.2em] text-[var(--accent)] uppercase">
-				Directory &bull; Classifieds
-			</div>
-			<h2 class="ka-text font-display mt-1 text-3xl font-black tracking-tight sm:text-4xl">
-				{ui.contact}
-			</h2>
-		</div>
-		<span class="font-mono-ui text-xs text-[var(--ink-muted)] uppercase">
-			Direct Lines
-		</span>
+<section class="mx-auto max-w-4xl">
+	<div class="mb-2 border-b border-[var(--rule-strong)] pb-3">
+		<h2 class="ka-text font-display text-3xl font-semibold tracking-tight @sm:text-4xl">
+			{ui.contact}
+		</h2>
 	</div>
 
-	<div class="grid grid-cols-1 gap-4 @md:grid-cols-2">
+	<div class="divide-y divide-[var(--rule)] border-b border-[var(--rule-strong)]">
 		{#each items as item}
 			<a
 				href={resolveHref(item)}
 				target={item.type === 'link' ? '_blank' : undefined}
 				rel={item.type === 'link' ? 'noreferrer' : undefined}
-				class="group flex flex-col justify-between border border-[var(--rule-strong)] bg-[var(--paper)] p-5 transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
+				class="group flex flex-col gap-1 py-5 transition-colors hover:text-[var(--accent)] @sm:flex-row @sm:items-baseline @sm:justify-between @sm:gap-6"
 			>
-				<div class="flex items-center justify-between border-b border-[var(--rule)] pb-2">
-					<span class="ka-text font-mono-ui text-[11px] font-semibold tracking-[0.16em] text-[var(--ink-muted)] uppercase group-hover:text-[var(--accent)]">
-						{@html item.label}
-					</span>
-					<span class="font-mono-ui text-xs text-[var(--accent)]">&nearr;</span>
-				</div>
-				<div class="ka-text font-display mt-4 break-all text-xl font-bold sm:text-2xl">
+				<span class="ka-text font-ui shrink-0 text-xs font-semibold tracking-[0.08em] text-[var(--ink-muted)] uppercase group-hover:text-[var(--accent)]">
+					{@html item.label}
+				</span>
+				<span class="ka-text font-display break-all text-xl font-medium @sm:text-right @sm:text-2xl">
 					{@html item.display}
-				</div>
+					<span class="font-ui ml-1.5 text-sm text-[var(--accent)]" aria-hidden="true">&nearr;</span>
+				</span>
 			</a>
 		{/each}
 	</div>

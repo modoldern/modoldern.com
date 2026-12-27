@@ -146,17 +146,10 @@
 	{/if}
 
 	<div class="flex flex-wrap items-center gap-3 pt-1">
-		<button
-			type="submit"
-			class="ka-text font-ui cursor-pointer border border-[var(--accent)] bg-[var(--accent)] px-5 py-2 text-xs font-semibold tracking-[0.08em] text-[var(--accent-ink)] uppercase transition-opacity hover:opacity-90"
-		>
+		<button type="submit" class="ka-text font-ui cursor-pointer border border-[var(--accent)] bg-[var(--accent)] px-5 py-2 text-xs font-semibold tracking-[0.08em] text-[var(--accent-ink)] uppercase transition-opacity hover:opacity-90">
 			{post ? ui.save : ui.publish}
 		</button>
-		<button
-			type="button"
-			onclick={onCancel}
-			class="ka-text font-ui cursor-pointer border border-[var(--rule)] px-4 py-2 text-xs font-semibold tracking-[0.08em] text-[var(--ink)] uppercase transition-colors hover:border-[var(--rule-strong)]"
-		>
+		<button type="button" onclick={onCancel} class="ka-text font-ui cursor-pointer border border-[var(--rule)] px-4 py-2 text-xs font-semibold tracking-[0.08em] text-[var(--ink)] uppercase transition-colors hover:border-[var(--rule-strong)]">
 			{ui.cancel}
 		</button>
 	</div>

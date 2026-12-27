@@ -17,26 +17,47 @@
 	const isMobile = $derived(stageWidth < 640);
 	const baseW = 1120;
 	const baseH = 820;
+	const tiltDeg = -27;
+	const handAspect = 478 / 855;
+	const handWebX = 0.3912;
+	const handWebY = 0.331;
 
 	const cardScale = $derived(
 		isMobile
-			? Math.min((stageWidth * 0.72) / baseW, (stageHeight * 0.52) / baseH)
+			? Math.min((stageWidth * 0.72) / baseW, (stageHeight * 0.42) / baseH)
 			: Math.min((stageWidth * 0.44) / baseW, (stageHeight * 0.68) / baseH)
 	);
 
 	const cardW = $derived(baseW * cardScale);
-	const tiltDeg = $derived(isMobile ? -18 : -27);
-	const handHeightPct = $derived(isMobile ? 35 : 44);
-	const centerY = $derived(
-		isMobile
-			? stageHeight * 0.5 - (stageHeight * (handHeightPct / 100) + cardW * 0.28)
-			: -stageHeight * 0.045
-	);
+	const cardH = $derived(baseH * cardScale);
+	const centerY = $derived(isMobile ? -stageHeight * 0.08 : -stageHeight * 0.045);
+
+	const rad = (tiltDeg * Math.PI) / 180;
+	const cosR = Math.cos(rad);
+	const sinR = Math.sin(rad);
+
+	const contactPoint = $derived.by(() => {
+		const lx = -cardW / 2 + cardW * 0.42;
+		const ly = cardH / 2;
+		return {
+			x: stageWidth / 2 + lx * cosR - ly * sinR,
+			y: stageHeight / 2 + centerY + lx * sinR + ly * cosR
+		};
+	});
+
+	const handH = $derived(Math.max(180, (stageHeight - contactPoint.y) / (1 - handWebY)));
+	const handW = $derived(handH * handAspect);
+	const handLeft = $derived(contactPoint.x - handW * handWebX);
+	const handTop = $derived(contactPoint.y - handH * handWebY);
 
 	const transformStyle = $derived(
 		expanded
 			? 'translate(-50%, -50%) rotate(0deg) scale(1)'
 			: `translate(-50%, calc(-50% + ${centerY}px)) rotate(${tiltDeg}deg) scale(${cardScale})`
+	);
+
+	const handStyle = $derived(
+		`left: ${handLeft}px; top: ${handTop}px; width: ${handW}px; height: ${handH}px;`
 	);
 </script>
 
@@ -52,6 +73,16 @@
 			: 'opacity-100'}"
 		style="background: radial-gradient(circle at 50% 44%, rgba(240, 232, 214, 0.08), transparent 55%);"
 	></div>
+
+	<img
+		src="/images/hand-back.png"
+		alt=""
+		aria-hidden="true"
+		class="pointer-events-none fixed z-15 select-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {expanded
+			? 'translate-y-full opacity-0'
+			: 'translate-y-0 opacity-100'}"
+		style={handStyle}
+	/>
 
 	<div
 		class="fixed top-1/2 left-1/2 z-20 origin-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {expanded
@@ -85,10 +116,10 @@
 		src="/images/hand-holder.png"
 		alt=""
 		aria-hidden="true"
-		class="pointer-events-none fixed bottom-0 left-1/2 z-30 origin-bottom select-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {expanded
+		class="pointer-events-none fixed z-30 select-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {expanded
 			? 'translate-y-full opacity-0'
 			: 'translate-y-0 opacity-100'}"
-		style="height: {handHeightPct}vh; transform: translateX(calc(-50% + {isMobile ? 2 : Math.min(18, cardW * 0.03)}px)) {expanded ? 'translateY(110%)' : 'translateY(0)'}; filter: drop-shadow(0 -12px 26px rgba(0,0,0,0.5));"
+		style="{handStyle} filter: drop-shadow(4px 6px 12px rgba(0,0,0,0.42));"
 	/>
 
 	{#if !expanded}

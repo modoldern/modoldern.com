@@ -1,0 +1,9 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: modoldern_web
+    ports:
+      - "80:80"
+    volumes:
+      - ./build:/usr/share/nginx/html:ro
+    restart: always

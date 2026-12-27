@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@font-face {
+	font-family: "GeoPixels";
+	src: url("/fonts/GeoPixels.ttf") format("truetype");
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "BoldPixels";
+	src: url("/fonts/BoldPixels.ttf") format("truetype");
+	font-display: swap;
+}
+
+:root {
+	--paper: #f4f2ec;
+	--paper-alt: #eae7de;
+	--ink: #121210;
+	--ink-muted: #4c4b45;
+	--rule: #c8c4b8;
+	--rule-strong: #121210;
+	--accent: #2c5c45;
+	--accent-ink: #f4f7f5;
+	--accent-soft: #dde8e1;
+	--accent-border: #8eb09e;
+	--font-display: "Playfair Display", Georgia, serif;
+	--font-body: "Source Serif 4", Georgia, serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+[data-theme="dark"] {
+	--paper: #141513;
+	--paper-alt: #1d1f1c;
+	--ink: #eceae2;
+	--ink-muted: #a6a49a;
+	--rule: #343731;
+	--rule-strong: #eceae2;
+	--accent: #6ea889;
+	--accent-ink: #0f1612;
+	--accent-soft: #1d2c24;
+	--accent-border: #3f6a54;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	background: #12100d;
+	color: var(--ink);
+	font-family: var(--font-body);
+}
+
+.news-paper {
+	background-color: var(--paper);
+	background-image:
+		radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
+		linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.03));
+	background-size: 3px 3px, 100% 100%;
+	color: var(--ink);
+}
+
+[data-theme="dark"] .news-paper {
+	background-image:
+		radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0),
+		linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.16));
+}
+
+.font-display {
+	font-family: var(--font-display);
+}
+
+.font-body {
+	font-family: var(--font-body);
+}
+
+.font-mono-ui {
+	font-family: var(--font-mono);
+}
+
+.lang-ka .ka-text {
+	font-family: "GeoPixels", var(--font-body);
+	font-size: 1.18em;
+	line-height: 1.35;
+}
+
+.lang-ka .latin {
+	font-family: var(--font-body) !important;
+	font-size: 0.9em !important;
+	line-height: 1.5 !important;
+}
+
+.print-photo {
+	filter: grayscale(100%) contrast(1.18);
+}
+
+[data-theme="dark"] .print-photo {
+	filter: grayscale(100%) contrast(1.12) brightness(0.92);
+}
+
+.drop-cap::first-letter {
+	font-family: var(--font-display);
+	font-weight: 900;
+	font-size: 3.1em;
+	float: left;
+	line-height: 0.82;
+	padding-right: 0.12em;
+	padding-top: 0.05em;
+}

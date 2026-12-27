@@ -6,6 +6,7 @@ export type ThemeMode = 'light' | 'dark';
 
 export interface UiLabels {
 	welcome: string;
+	location: string;
 	cv: string;
 	projects: string;
 	contact: string;

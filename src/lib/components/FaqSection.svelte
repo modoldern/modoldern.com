@@ -17,7 +17,7 @@
 
 <section class="w-full">
 	<div class="mb-2 border-b border-[var(--rule-strong)] pb-3">
-		<h2 class="ka-text font-display text-3xl font-semibold tracking-tight @sm:text-4xl">
+		<h2 class="font-display text-3xl font-semibold tracking-tight @sm:text-4xl">
 			{ui.faq}
 		</h2>
 	</div>
@@ -35,7 +35,7 @@
 						<span class="font-ui text-xs font-semibold text-[var(--ink-muted)]">
 							{index + 1}.
 						</span>
-						<span class="ka-text font-display text-xl font-semibold @sm:text-2xl">
+						<span class="font-display text-xl font-semibold @sm:text-2xl">
 							{@html item.sual}
 						</span>
 					</span>
@@ -46,7 +46,7 @@
 
 				{#if openIndex === index}
 					<div class="pb-5 pl-6 @sm:pl-7">
-						<p class="ka-text font-body text-base leading-relaxed text-[var(--ink)] @sm:text-lg">
+						<p class="font-body text-base leading-relaxed text-[var(--ink)] @sm:text-lg">
 							{@html item.cavab}
 						</p>
 					</div>

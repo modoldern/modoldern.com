@@ -19,7 +19,7 @@
 
 <section class="w-full">
 	<div class="mb-2 border-b border-[var(--rule-strong)] pb-3">
-		<h2 class="ka-text font-display text-3xl font-semibold tracking-tight @sm:text-4xl">
+		<h2 class="font-display text-3xl font-semibold tracking-tight @sm:text-4xl">
 			{ui.contact}
 		</h2>
 	</div>
@@ -32,10 +32,10 @@
 				rel={item.type === 'link' ? 'noreferrer' : undefined}
 				class="group flex flex-col gap-1 py-5 transition-colors hover:text-[var(--accent)] @sm:flex-row @sm:items-baseline @sm:justify-between @sm:gap-6"
 			>
-				<span class="ka-text font-ui shrink-0 text-xs font-semibold tracking-[0.08em] text-[var(--ink-muted)] uppercase group-hover:text-[var(--accent)]">
+				<span class="font-ui shrink-0 text-xs font-semibold tracking-[0.08em] text-[var(--ink-muted)] uppercase group-hover:text-[var(--accent)]">
 					{@html item.label}
 				</span>
-				<span class="ka-text font-display break-all text-xl font-medium @sm:text-right @sm:text-2xl">
+				<span class="font-display break-all text-xl font-medium @sm:text-right @sm:text-2xl">
 					{@html item.display}
 					<span class="font-ui ml-1.5 text-sm text-[var(--accent)]" aria-hidden="true">&nearr;</span>
 				</span>

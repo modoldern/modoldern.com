@@ -15,7 +15,7 @@
 <article class="w-full">
 	{#if leadPair}
 		<div class="border-b border-[var(--rule-strong)] pb-4">
-			<h2 class="ka-text font-display text-3xl leading-[1.12] font-semibold tracking-tight @sm:text-5xl">
+			<h2 class="font-display text-3xl leading-[1.12] font-semibold tracking-tight @sm:text-5xl">
 				{@html leadPair[1]}
 			</h2>
 		</div>
@@ -34,10 +34,10 @@
 			<dl class="divide-y divide-[var(--rule)] border-y border-[var(--rule-strong)]">
 				{#each details as [key, value]}
 					<div class="grid grid-cols-12 gap-3 py-3 text-base @sm:text-[17px]">
-						<dt class="ka-text font-ui col-span-5 text-xs font-semibold tracking-[0.06em] text-[var(--ink-muted)] uppercase @sm:col-span-4">
+						<dt class="font-ui col-span-5 text-xs font-semibold tracking-[0.06em] text-[var(--ink-muted)] uppercase @sm:col-span-4">
 							{@html key}
 						</dt>
-						<dd class="ka-text font-body col-span-7 text-[var(--ink)] @sm:col-span-8">
+						<dd class="font-body col-span-7 text-[var(--ink)] @sm:col-span-8">
 							{@html value}
 						</dd>
 					</div>

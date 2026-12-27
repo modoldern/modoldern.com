@@ -1,14 +1,14 @@
 [
-    {
-        "sual": "ubralod amixseni, ras saqmianob?",
-        "cavab": "vebgverds vqmni. restornis sawyobis sistemas vawyob. aseve vaswavli."
-    },
-    {
-        "sual": "ramdeSi awyob vebsaits?",
-        "cavab": "damireke, getyvi."
-    },
-    {
-        "sual": "aswavliT Cvens Svils kompiuteris gamoyenebas?",
-        "cavab": "ra Tqma unda."
-    }
+	{
+		"sual": "უბრალოდ ამიხსენი, რას საქმიანობ?",
+		"cavab": "ვებგვერდებს ვქმნი. რესტორნის საწყობის სისტემას ვაწყობ. ასევე ვასწავლი."
+	},
+	{
+		"sual": "რამდენში აწყობ ვებსაიტს?",
+		"cavab": "დამირეკე, გეტყვი."
+	},
+	{
+		"sual": "ასწავლით ჩვენს შვილს კომპიუტერის გამოყენებას?",
+		"cavab": "რა თქმა უნდა."
+	}
 ]

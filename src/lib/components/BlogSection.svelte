@@ -17,7 +17,7 @@
 
 <section class="w-full">
 	<div class="border-b border-[var(--rule-strong)] pb-3">
-		<h2 class="ka-text font-display text-3xl font-semibold tracking-tight @sm:text-4xl">
+		<h2 class="font-display text-3xl font-semibold tracking-tight @sm:text-4xl">
 			{ui.blog}
 		</h2>
 	</div>

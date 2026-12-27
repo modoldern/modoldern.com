@@ -1,17 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-	font-family: "GeoPixels";
-	src: url("/fonts/GeoPixels.ttf") format("truetype");
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "BoldPixels";
-	src: url("/fonts/BoldPixels.ttf") format("truetype");
-	font-display: swap;
-}
-
 :root {
 	--paper: #f7f5ef;
 	--paper-alt: #eeebe2;
@@ -24,9 +12,9 @@
 	--accent-soft: #e2ebe5;
 	--accent-border: #8eb09e;
 	--danger: #9e2a2b;
-	--font-display: "Newsreader", Georgia, "Times New Roman", Times, serif;
-	--font-body: "Source Serif 4", Georgia, "Times New Roman", Times, serif;
-	--font-ui: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+	--font-display: "Newsreader", "Noto Serif Georgian", Georgia, "Times New Roman", Times, serif;
+	--font-body: "Source Serif 4", "Noto Serif Georgian", Georgia, "Times New Roman", Times, serif;
+	--font-ui: "Libre Franklin", "Noto Sans Georgian", "Helvetica Neue", Arial, sans-serif;
 }
 
 [data-theme="dark"] {
@@ -41,6 +29,19 @@
 	--accent-soft: #1d2c24;
 	--accent-border: #3f6a54;
 	--danger: #e06c6e;
+}
+
+.lang-ka {
+	--font-display: "Noto Serif Georgian", "Newsreader", Georgia, "Times New Roman", serif;
+	--font-body: "Noto Serif Georgian", "Source Serif 4", Georgia, "Times New Roman", serif;
+	--font-ui: "Noto Sans Georgian", "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+}
+
+.lang-ka nav button,
+.lang-ka dt,
+.lang-ka time,
+.lang-ka button {
+	letter-spacing: 0.02em;
 }
 
 html,
@@ -81,18 +82,6 @@ body {
 
 .font-ui {
 	font-family: var(--font-ui);
-}
-
-.lang-ka .ka-text {
-	font-family: "GeoPixels", var(--font-body);
-	font-size: 1.18em;
-	line-height: 1.35;
-}
-
-.lang-ka .latin {
-	font-family: var(--font-body) !important;
-	font-size: 0.9em !important;
-	line-height: 1.5 !important;
 }
 
 .print-photo {

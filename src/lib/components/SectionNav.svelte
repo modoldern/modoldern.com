@@ -25,7 +25,7 @@
 				type="button"
 				onclick={() => onSelect(item.id)}
 				aria-current={active === item.id ? 'page' : undefined}
-				class="ka-text font-ui flex-1 cursor-pointer border-b-2 px-3 py-3 text-center text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors @sm:px-5 @sm:text-xs {active ===
+				class="font-ui flex-1 cursor-pointer border-b-2 px-3 py-3 text-center text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors @sm:px-5 @sm:text-xs {active ===
 				item.id
 					? 'border-[var(--accent)] text-[var(--accent)]'
 					: 'border-transparent text-[var(--ink)] hover:border-[var(--rule)] hover:text-[var(--accent)]'}"

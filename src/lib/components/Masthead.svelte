@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatHeaderDate } from '../blog';
 	import type { LangCode, ThemeMode, UiLabels } from '../types';
 
 	interface Props {
@@ -23,14 +24,7 @@
 		interactive = true
 	}: Props = $props();
 
-	const today = $derived(
-		new Intl.DateTimeFormat(lang === 'az' ? 'az-AZ' : lang === 'ka' ? 'ka-GE' : 'en-US', {
-			weekday: 'short',
-			day: '2-digit',
-			month: 'short',
-			year: 'numeric'
-		}).format(new Date())
-	);
+	const today = $derived(formatHeaderDate(new Date(), lang));
 
 	function handleSelect(event: Event): void {
 		const target = event.currentTarget as HTMLSelectElement;
@@ -64,7 +58,7 @@
 				<button
 					type="button"
 					onclick={onToggleTheme}
-					class="ka-text font-ui cursor-pointer border border-[var(--rule)] bg-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] @sm:text-xs"
+					class="font-ui cursor-pointer border border-[var(--rule)] bg-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] @sm:text-xs"
 				>
 					{theme === 'dark' ? ui.light : ui.dark}
 				</button>
@@ -74,7 +68,7 @@
 					onclick={onMinimize}
 					aria-label={ui.fold}
 					title="{ui.fold} (Esc)"
-					class="ka-text font-ui flex cursor-pointer items-center gap-1.5 border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] @sm:text-xs"
+					class="font-ui flex cursor-pointer items-center gap-1.5 border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] @sm:text-xs"
 				>
 					<svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
 						<path d="M6 2v4H2M10 14v-4h4M2 14l4-4M14 2l-4 4" />
@@ -91,7 +85,7 @@
 
 	<div class="grid grid-cols-12 items-center gap-2 py-5 @sm:py-6">
 		<div class="col-span-3 hidden pr-3 @sm:block">
-			<div class="ka-text font-body text-sm text-[var(--ink-muted)]">{@html ui.welcome}</div>
+			<div class="font-body text-sm text-[var(--ink-muted)]">{@html ui.welcome}</div>
 		</div>
 
 		<div class="col-span-12 text-center @sm:col-span-6">
@@ -106,8 +100,8 @@
 		</div>
 
 		<div class="col-span-3 hidden pl-3 text-right @sm:block">
-			<div class="font-ui text-xs font-medium tracking-[0.08em] text-[var(--ink-muted)] uppercase">
-				Tbilisi, Georgia
+			<div class="font-ui text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)] uppercase">
+				{ui.location}
 			</div>
 		</div>
 	</div>

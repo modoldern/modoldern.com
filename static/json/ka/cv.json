@@ -1,9 +1,9 @@
 {
-    "Cemi profesia": "veb developeri / maswavlebeli",
-    "Cemi unarebi": "<span class='latin'>JS, PHP, Tailwind, Svelte, Git, MySQL</span>",
-    "ganaTleba": "saqarTvelos teqnikuri universiteti",
-    "fakulteti": "informatika da marTvis sistemebi",
-    "xarisxi": "bakalavri",
-    "GPA": "2.27",
-    "swavlis periodi": "09.2011 – 01.2024"
+	"ჩემი პროფესია": "ვებ დეველოპერი / მასწავლებელი",
+	"ჩემი უნარები": "JS, PHP, Tailwind, Svelte, Git, MySQL",
+	"განათლება": "საქართველოს ტექნიკური უნივერსიტეტი",
+	"ფაკულტეტი": "ინფორმატიკა და მართვის სისტემები",
+	"ხარისხი": "ბაკალავრი",
+	"GPA": "2.27",
+	"სწავლის პერიოდი": "09.2011 – 01.2024"
 }

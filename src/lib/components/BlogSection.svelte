@@ -1,10 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import {
-		buildExcerpt,
 		createPostId,
 		exportPostsJson,
-		formatPostDate,
 		loadInitialPosts,
 		saveStoredPosts,
 		sortPosts
@@ -12,6 +10,7 @@
 	import type { BlogPost, LangCode, UiLabels } from '../types';
 	import BlogArticle from './BlogArticle.svelte';
 	import BlogEditor from './BlogEditor.svelte';
+	import BlogList from './BlogList.svelte';
 
 	interface Props {
 		lang: LangCode;
@@ -44,11 +43,10 @@
 	}
 
 	function handleSave(draft: { date: string; title: string; body: string; image?: string }): void {
+		const id = editingPost?.id ?? createPostId();
 		const nextPosts = editingPost
-			? sortPosts(
-					posts.map((item) => (item.id === editingPost?.id ? { ...item, ...draft } : item))
-				)
-			: sortPosts([{ id: createPostId(), ...draft }, ...posts]);
+			? sortPosts(posts.map((item) => (item.id === id ? { ...item, ...draft } : item)))
+			: sortPosts([{ id, ...draft }, ...posts]);
 
 		if (!saveStoredPosts(nextPosts)) {
 			storageError = ui.imageError;
@@ -56,15 +54,10 @@
 		}
 
 		posts = nextPosts;
-		const savedId = editingPost ? editingPost.id : nextPosts.find((p) => p.title === draft.title && p.date === draft.date)?.id ?? null;
 		editingPost = null;
 		storageError = null;
-		if (savedId) {
-			selectedId = savedId;
-			mode = 'read';
-		} else {
-			mode = 'list';
-		}
+		selectedId = id;
+		mode = 'read';
 	}
 
 	function handleDelete(): void {
@@ -127,64 +120,7 @@
 			onEdit={() => openComposer(selectedPost)}
 			onDelete={handleDelete}
 		/>
-	{:else if posts.length === 0}
-		<div class="py-16 text-center">
-			<p class="ka-text font-body text-lg text-[var(--ink-muted)]">{ui.emptyBlog}</p>
-			<button
-				type="button"
-				onclick={() => openComposer(null)}
-				class="ka-text font-ui mt-5 cursor-pointer border border-[var(--rule-strong)] px-5 py-2 text-xs font-semibold tracking-[0.08em] text-[var(--ink)] uppercase transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-			>
-				+ {ui.newPost}
-			</button>
-		</div>
 	{:else}
-		<div class="divide-y divide-[var(--rule)] border-b border-[var(--rule-strong)]">
-			{#each posts as post (post.id)}
-				<article class="grid grid-cols-1 gap-4 py-6 @sm:grid-cols-12 @sm:gap-6">
-					<div class={post.image ? '@sm:col-span-8' : '@sm:col-span-12'}>
-						<time
-							datetime={post.date}
-							class="font-ui block text-xs font-medium tracking-[0.06em] text-[var(--ink-muted)] uppercase"
-						>
-							{formatPostDate(post.date, lang)}
-						</time>
-						<h3 class="mt-1.5">
-							<button
-								type="button"
-								onclick={() => openArticle(post.id)}
-								class="font-display cursor-pointer text-left text-2xl leading-tight font-bold text-[var(--ink)] transition-colors hover:text-[var(--accent)] @sm:text-3xl"
-							>
-								{post.title}
-							</button>
-						</h3>
-						<p class="font-body mt-2.5 text-base leading-relaxed text-[var(--ink-muted)]">
-							{buildExcerpt(post.body)}
-						</p>
-						<button
-							type="button"
-							onclick={() => openArticle(post.id)}
-							class="ka-text font-ui mt-3 cursor-pointer text-xs font-semibold tracking-[0.08em] text-[var(--accent)] uppercase underline-offset-4 hover:underline"
-						>
-							{ui.readMore} &rarr;
-						</button>
-					</div>
-
-					{#if post.image}
-						<button
-							type="button"
-							onclick={() => openArticle(post.id)}
-							class="block cursor-pointer overflow-hidden border border-[var(--rule)] @sm:col-span-4"
-						>
-							<img
-								src={post.image}
-								alt={post.title}
-								class="aspect-[4/3] h-full w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
-							/>
-						</button>
-					{/if}
-				</article>
-			{/each}
-		</div>
+		<BlogList {posts} {lang} {ui} onRead={openArticle} onNew={() => openComposer(null)} />
 	{/if}
 </section>

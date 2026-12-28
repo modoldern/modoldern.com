@@ -1,14 +1,22 @@
 [
     {
-        "sual": "Bir məni başa sal görüm, sən nə iş görürsən.",
-        "cavab": "Sayt düzəldirəm. Restoran anbar sistemini qururam. Dərs də deyirəm hələ."
+        "sual": "Bir məni başa sal görüm, sən nə iş görürsən?",
+        "cavab": "B2B SaaS məhsulları, POS və ERP sistemləri qururam — hazırda əsas işim Gürcüstan bazarı üçün bulud əsaslı aptek sistemi olan PhariX-dir (pharix.ge). Paralel olaraq restoranlarda anbar və kalkulyasiya avtomatlaşdırması (JoinPoster), eləcə də şirkətlər üçün Linux/Hetzner server infrastrukturu və backup sistemləri idarə edirəm."
     },
     {
-        "sual": "Saytı neçiyə yığırsan?",
-        "cavab": "Zəng vur, deyəcəm."
+        "sual": "Saytı və ya sistemi neçiyə yığırsan?",
+        "cavab": "İşin həcmindən asılıdır. Hazır məhsul (məsələn, PhariX) abunə əsaslıdır; xüsusi sayt, ERP və ya server işləri üçün zəng vur və ya yaz, detalları danışaq."
+    },
+    {
+        "sual": "AI ilə kod yazırsan? Etibarlı olur?",
+        "cavab": "Bəli, süni intellekt alətlərindən sürət və rutin işləri azaltmaq üçün aktiv istifadə edirəm. Amma sistem arxitekturası, verilənlər bazası, təhlükəsizlik, RS.ge/POS inteqrasiyaları və biznes məntiqi birbaşa mənim nəzarətimdədir — yəni nəticə production standartlarına uyğun çıxır."
+    },
+    {
+        "sual": "Aptekim, restoranım və ya şirkətim üçün kömək edərsən?",
+        "cavab": "Təbii ki. Apteklər üçün PhariX hazırdır; restoranlarda anbar uçotu, kalkulyasiya və POS idarəetməsi, kiçik və orta bizneslər üçün isə server quraşdırılması, Oris miqrasiyası və avtomatlaşdırma işlərində kömək edirəm."
     },
     {
         "sual": "Bizim uşağa kompüter öyrədərsən?",
-        "cavab": "Təbii ki."
+        "cavab": "Təbii ki, fərdi dərslər üçün yaz və ya zəng vur."
     }
 ]

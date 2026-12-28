@@ -1,13 +1,28 @@
 {
+	"PhariX — სააფთიაქო ERP და POS": {
+		"label": "PhariX — სააფთიაქო ERP და POS",
+		"value": "https://pharix.ge/",
+		"display": "pharix.ge"
+	},
 	"მარნეულის საზოგადოებრივი კოლეჯი": {
 		"label": "მარნეულის საზოგადოებრივი კოლეჯი",
 		"value": "https://msc.edu.ge/",
 		"display": "msc.edu.ge"
 	},
+	"aura-lint — UI და Tailwind CSS ლინტერი (Open Source)": {
+		"label": "aura-lint — UI და Tailwind CSS ლინტერი (Open Source)",
+		"value": "https://www.npmjs.com/package/aura-lint",
+		"display": "npm: aura-lint"
+	},
+	"nullmock — Zero-config Mock API სერვერი (Open Source)": {
+		"label": "nullmock — Zero-config Mock API სერვერი (Open Source)",
+		"value": "https://www.npmjs.com/package/nullmock",
+		"display": "npm: nullmock"
+	},
 	"KuraX P2P Exchange": {
-		"label": "KuraX P2P Exchange (არ არის დასრულებული)",
+		"label": "KuraX P2P Exchange (MVP მზადაა · შეჩერებულია ლიცენზიის გამო)",
 		"value": "https://kurax.io/",
-		"display": "kuraX.io"
+		"display": "kurax.io"
 	},
 	"იადიგაროვების ხსოვნას": {
 		"label": "იადიგაროვების ხსოვნას (არ არის დასრულებული)",

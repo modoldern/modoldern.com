@@ -1,9 +1,11 @@
 {
-    "Peşəm": "Veb proqramçı / müəllim",
-    "Bələdəm": "JS, PHP, Tailwind, Svelte, Git, MySQL",
+    "Vəzifəm": "Həmtəsisçi və Baş Memar (KuraX LLC) | Sistem Administratoru",
+    "İstiqamət": "B2B SaaS, POS və ERP sistemləri (PhariX), IT infrastrukturu, AI dəstəkli sürətli inkişaf",
+    "Təcrübə": "KuraX LLC / PhariX (2025–indiyə kimi) · Major Georgia LLC (2026–indiyə kimi) · Gardabani Bahçesi (2023–indiyə kimi) · Marneuli İctimai Kolleci (2024–2026)",
+    "Texnologiyalar": "TypeScript, JavaScript, Svelte, Node.js, PHP, Laravel, PostgreSQL, MySQL, Microsoft SQL Server, Tauri, Docker, Tailwind CSS, Linux, Hetzner, RS.ge, JoinPoster POS, Git",
+    "Açıq mənbə": "aura-lint (UI/Tailwind linter), nullmock (Mock API server)",
     "Təhsil": "Gürcüstan Texniki Universiteti",
     "Fakültə": "İnformatika və İdarəetmə Sistemləri",
     "Pillə": "Bakalavr",
-    "GPA balı": "2.27",
-    "Məzuniyyət": "09.2011 – 01.2024"
+    "Məzuniyyət": "2024"
 }

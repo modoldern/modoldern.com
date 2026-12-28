@@ -1,14 +1,22 @@
 [
     {
-        "sual": "Let me explain to you, what do you do.",
-        "cavab": "I make websites. I build restaurant warehouse systems. I also teach lessons."
+        "sual": "So, what do you actually do?",
+        "cavab": "I build B2B SaaS products, POS & ERP systems — right now my flagship project is PhariX (pharix.ge), a cloud-native Pharmacy ERP & POS platform for Georgia. Alongside that, I handle restaurant inventory/recipe automation (JoinPoster) and manage enterprise Linux/Hetzner server infrastructure and automated backups."
     },
     {
-        "sual": "How much do you put together a website?",
-        "cavab": "Call me, I'll tell you."
+        "sual": "How much do you charge for a website or system?",
+        "cavab": "It depends on scope. Ready-made SaaS products like PhariX run on subscription pricing; for custom websites, POS/ERP setups, or server infrastructure, call or message me and we'll scope it out."
     },
     {
-        "sual": "Will you teach our child how to use a computer?",
-        "cavab": "Of course."
+        "sual": "Do you use AI to write code? Is it reliable?",
+        "cavab": "Yes — I actively use AI-assisted workflows to move fast and cut out boilerplate. System architecture, database design, security, RS.ge/POS integrations, and real-world business logic stay strictly under my control, so the result meets production standards."
+    },
+    {
+        "sual": "Can you help my pharmacy, restaurant, or business?",
+        "cavab": "Definitely. For pharmacies, PhariX is already live. I also work on restaurant inventory automation and remote JoinPoster POS administration, as well as cloud server migrations (e.g., Oris to Hetzner) and backup pipelines."
+    },
+    {
+        "sual": "Can you teach our child how to use a computer?",
+        "cavab": "Of course — feel free to reach out for private lessons."
     }
 ]

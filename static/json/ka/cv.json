@@ -1,9 +1,11 @@
 {
-	"ჩემი პროფესია": "ვებ დეველოპერი / მასწავლებელი",
-	"ჩემი უნარები": "JS, PHP, Tailwind, Svelte, Git, MySQL",
+	"პოზიცია": "თანადამფუძნებელი და მთავარი არქიტექტორი (KuraX LLC) | სისტემური ადმინისტრატორი",
+	"მიმართულება": "B2B SaaS, POS და ERP სისტემები (PhariX), IT ინფრასტრუქტურა, AI-ის მხარდაჭერით სწრაფი დეველოპმენტი",
+	"გამოცდილება": "KuraX LLC / PhariX (2025–დღემდე) · Major Georgia LLC (2026–დღემდე) · Gardabani Bahçesi (2023–დღემდე) · მარნეულის საზოგადოებრივი კოლეჯი (2024–2026)",
+	"ტექნოლოგიები": "TypeScript, JavaScript, Svelte, Node.js, PHP, Laravel, PostgreSQL, MySQL, Microsoft SQL Server, Tauri, Docker, Tailwind CSS, Linux, Hetzner, RS.ge, JoinPoster POS, Git",
+	"Open Source": "aura-lint (UI/Tailwind ლინტერი), nullmock (Mock API სერვერი)",
 	"განათლება": "საქართველოს ტექნიკური უნივერსიტეტი",
 	"ფაკულტეტი": "ინფორმატიკა და მართვის სისტემები",
 	"ხარისხი": "ბაკალავრი",
-	"GPA": "2.27",
-	"სწავლის პერიოდი": "09.2011 – 01.2024"
+	"დასრულების წელი": "2024"
 }

@@ -1,13 +1,28 @@
 {
+    "PhariX — Cloud Pharmacy ERP & POS": {
+        "label": "PhariX — Cloud Pharmacy ERP & POS",
+        "value": "https://pharix.ge/",
+        "display": "pharix.ge"
+    },
     "Marneuli Public College": {
         "label": "Marneuli Public College",
         "value": "https://msc.edu.ge/",
         "display": "msc.edu.ge"
     },
+    "aura-lint — UI & Tailwind CSS Linter (Open Source)": {
+        "label": "aura-lint — UI & Tailwind CSS Linter (Open Source)",
+        "value": "https://www.npmjs.com/package/aura-lint",
+        "display": "npm: aura-lint"
+    },
+    "nullmock — Zero-config Mock API Server (Open Source)": {
+        "label": "nullmock — Zero-config Mock API Server (Open Source)",
+        "value": "https://www.npmjs.com/package/nullmock",
+        "display": "npm: nullmock"
+    },
     "KuraX P2P Exchange": {
-        "label": "KuraX P2P Exchange (not finished)",
+        "label": "KuraX P2P Exchange (MVP ready · paused due to licensing)",
         "value": "https://kurax.io/",
-        "display": "kuraX.io"
+        "display": "kurax.io"
     },
     "In memory of the Yadigarovs": {
         "label": "In memory of the Yadigarovs (not finished)",

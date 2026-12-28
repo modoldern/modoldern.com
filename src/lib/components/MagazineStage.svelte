@@ -21,20 +21,20 @@
 	const handAspect = 478 / 855;
 	const handWebX = 0.3912;
 	const handWebY = 0.331;
+	const rad = (tiltDeg * Math.PI) / 180;
+	const cosR = Math.cos(rad);
+	const sinR = Math.sin(rad);
+	const rotatedBaseW = baseW * Math.abs(cosR) + baseH * Math.abs(sinR);
 
 	const cardScale = $derived(
 		isMobile
-			? Math.min((stageWidth * 0.72) / baseW, (stageHeight * 0.42) / baseH)
+			? Math.min((stageWidth * 0.9) / rotatedBaseW, (stageHeight * 0.44) / baseH)
 			: Math.min((stageWidth * 0.44) / baseW, (stageHeight * 0.68) / baseH)
 	);
 
 	const cardW = $derived(baseW * cardScale);
 	const cardH = $derived(baseH * cardScale);
-	const centerY = $derived(isMobile ? -stageHeight * 0.08 : -stageHeight * 0.045);
-
-	const rad = (tiltDeg * Math.PI) / 180;
-	const cosR = Math.cos(rad);
-	const sinR = Math.sin(rad);
+	const centerY = $derived(isMobile ? stageHeight * 0.02 : -stageHeight * 0.045);
 
 	const contactPoint = $derived.by(() => {
 		const lx = -cardW / 2 + cardW * 0.42;
@@ -45,26 +45,35 @@
 		};
 	});
 
-	const handH = $derived(Math.max(180, (stageHeight - contactPoint.y) / (1 - handWebY)));
+	const fitBottomHandH = $derived(Math.max(180, (stageHeight - contactPoint.y) / (1 - handWebY)));
+	const proportionalHandH = $derived(cardScale * 660);
+	const handH = $derived(
+		isMobile ? proportionalHandH : Math.min(fitBottomHandH, proportionalHandH * 1.15)
+	);
 	const handW = $derived(handH * handAspect);
 	const handLeft = $derived(contactPoint.x - handW * handWebX);
 	const handTop = $derived(contactPoint.y - handH * handWebY);
+	const handFadeStyle = $derived(
+		handTop + handH < stageHeight - 2
+			? 'mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);'
+			: ''
+	);
 
 	const transformStyle = $derived(
 		expanded
-			? 'translate(-50%, -50%) rotate(0deg) scale(1)'
+			? 'translate(0, 0) rotate(0deg) scale(1)'
 			: `translate(-50%, calc(-50% + ${centerY}px)) rotate(${tiltDeg}deg) scale(${cardScale})`
 	);
 
 	const handStyle = $derived(
-		`left: ${handLeft}px; top: ${handTop}px; width: ${handW}px; height: ${handH}px;`
+		`left: ${handLeft}px; top: ${handTop}px; width: ${handW}px; height: ${handH}px; ${handFadeStyle}`
 	);
 </script>
 
 <div
 	bind:clientWidth={stageWidth}
 	bind:clientHeight={stageHeight}
-	class="relative h-screen w-screen overflow-hidden"
+	class="relative h-dvh w-full overflow-hidden"
 	style="background: radial-gradient(ellipse 65% 60% at 50% 42%, #312921 0%, #1d1814 48%, #0d0b09 100%);"
 >
 	<div
@@ -85,11 +94,11 @@
 	/>
 
 	<div
-		class="fixed top-1/2 left-1/2 z-20 origin-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {expanded
-			? 'h-screen w-screen overflow-y-auto border-0 shadow-none'
-			: 'overflow-hidden border-[14px] border-[#f7f5ef] bg-[#f7f5ef] shadow-[0_32px_70px_rgba(0,0,0,0.78),0_2px_0_#d7d3c8,0_4px_0_#b9b5a9,0_6px_0_#f7f5ef]'}"
+		class="fixed z-20 origin-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] {expanded
+			? 'top-0 left-0 h-dvh w-full overflow-y-auto border-0 shadow-none'
+			: 'top-1/2 left-1/2 overflow-hidden border-[14px] border-[#f7f5ef] bg-[#f7f5ef] shadow-[0_32px_70px_rgba(0,0,0,0.78),0_2px_0_#d7d3c8,0_4px_0_#b9b5a9,0_6px_0_#f7f5ef]'}"
 		style={expanded
-			? 'transform: translate(-50%, -50%) rotate(0deg) scale(1);'
+			? 'transform: translate(0, 0) rotate(0deg) scale(1);'
 			: `width: ${baseW}px; height: ${baseH}px; transform: ${transformStyle};`}
 	>
 		<div class="relative h-full w-full {expanded ? '' : 'pointer-events-none select-none'}">
